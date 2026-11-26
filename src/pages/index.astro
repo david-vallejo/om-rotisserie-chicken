@@ -1,0 +1,72 @@
+---
+// Home: zen-chicken hero, how a combo works, combos, the rest of the kitchen, visit.
+import Base from '../layouts/Base.astro';
+import Combos from '../components/Combos.astro';
+import Sides from '../components/Sides.astro';
+import Price from '../components/Price.astro';
+import Visit from '../components/Visit.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site.js';
+import { combos, sections } from '../data/menu.js';
+import { u } from '../lib/url.js';
+
+const steps = [
+  { h: 'Pick your chicken', p: 'White meat, dark meat, a half, or the whole bird for the table.' },
+  { h: 'Pick two sides', p: 'Rice, beans, tostones, yuca, sweet plantains and more.' },
+  { h: 'Add garlic sauce', p: 'It’s what everyone comes back for.' },
+];
+const more = sections.flatMap(s => s.items).filter(i => ['Arroz con pollo', 'Grilled chicken breast', 'Chicken noodle & vegetables'].includes(i.name));
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <h1 class="hero__h">Inhale.<br>Exhale.<br>Rotisserie.</h1>
+        <p class="hero__sub">Colombian-style rotisserie chicken, slow-turned until the skin crackles. Served with garlic sauce and two sides in Riverview.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--red" href={site.orderUrl} target="_blank" rel="noopener"><Icon name="bag" /> Order online</a>
+          <a class="btn btn--ink-outline" href={u('/menu/')}>See the menu</a>
+        </div>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <div class="hero__rays"></div>
+        <img src={u('/images/om-mascot.png')} alt="" width="435" height="378">
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" aria-labelledby="steps-h">
+    <div class="wrap">
+      <h2 id="steps-h" class="section-h">How a combo works</h2>
+      <ol class="steps__list">
+        {steps.map(s => <li><h3>{s.h}</h3><p>{s.p}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="combos-sec" id="combos" aria-labelledby="combos-h">
+    <div class="wrap">
+      <h2 id="combos-h" class="section-h">Rotisserie combos</h2>
+      <p class="lede">{combos.note}</p>
+      <Combos />
+      <Sides heading="Your sides" />
+    </div>
+  </section>
+
+  <section class="more" aria-labelledby="more-h">
+    <div class="wrap more__grid">
+      <div>
+        <h2 id="more-h" class="section-h">Not in a rotisserie mood?</h2>
+        <p class="lede">The grill and the soup pot stay busy too.</p>
+        <a class="btn btn--ink" href={u('/menu/')}>See the full menu</a>
+      </div>
+      <ul class="more__list">
+        {more.map(m => (
+          <li><div class="more__line"><h3>{m.name}</h3><Price value={m.price} /></div>{m.desc && <p>{m.desc}</p>}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Visit />
+</Base>

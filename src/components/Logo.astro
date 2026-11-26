@@ -1,0 +1,10 @@
+---
+// The meditating-chicken mark beside the ¡Om! name.
+import { site } from '../data/site.js';
+import { u } from '../lib/url.js';
+interface Props { class?: string; }
+---
+<a class:list={['logo', Astro.props.class]} href={u('/')} aria-label={`${site.name} home`}>
+  <img src={u('/images/om-mascot.png')} alt="" width="52" height="45">
+  <span class="logo__text"><b>¡Om!</b><small>Rotisserie chicken</small></span>
+</a>

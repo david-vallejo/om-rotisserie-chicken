@@ -1,0 +1,24 @@
+---
+// Rotisserie combos as giant fractions, plus the whole-chicken family meal.
+// Used on the home page and /menu/. Content: src/data/menu.js.
+import Price from './Price.astro';
+import { combos, whole } from '../data/menu.js';
+---
+<ul class="combos">
+  {combos.items.map(c => (
+    <li class="combo">
+      <span class="combo__frac" aria-hidden="true">{c.fraction}</span>
+      <h3 class="combo__name"><span class="sr-only">{c.fraction === '½' ? 'One half' : 'One quarter'}, </span>{c.name}</h3>
+      <p>{c.desc}</p>
+      <Price value={c.price} />
+    </li>
+  ))}
+  <li class="combo combo--whole">
+    <span class="combo__frac" aria-hidden="true">1</span>
+    <span class="badge">{whole.badge}</span>
+    <h3 class="combo__name">{whole.name}</h3>
+    <p>{whole.desc}</p>
+    <Price value={whole.price} />
+    <p class="combo__fine">{whole.fine}</p>
+  </li>
+</ul>

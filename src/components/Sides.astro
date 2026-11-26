@@ -1,0 +1,11 @@
+---
+// The sides board: every side is the same price.
+import Price from './Price.astro';
+import { sides } from '../data/menu.js';
+interface Props { heading?: string; }
+const { heading = 'Sides' } = Astro.props;
+---
+<div class="sides">
+  <h3 class="sides__h">{heading} <Price value={sides.price} /></h3>
+  <ul class="sides__list">{sides.list.map(s => <li>{s}</li>)}</ul>
+</div>

@@ -1,0 +1,41 @@
+---
+// Full menu. Content: src/data/menu.js.
+import Base from '../layouts/Base.astro';
+import Combos from '../components/Combos.astro';
+import Sides from '../components/Sides.astro';
+import MenuSection from '../components/MenuSection.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site.js';
+import { combos, sections } from '../data/menu.js';
+---
+<Base title="Menu" description="Om! Rotisserie Chicken menu: quarter, half and whole rotisserie chickens, grilled and breaded chicken, arroz con pollo, soup, salad and 14 sides.">
+  <section class="menu-page">
+    <div class="wrap">
+      <div class="menu-page__top">
+        <h1 class="menu-page__h">Menu</h1>
+        <nav class="menu-jump" aria-label="Menu sections">
+          <a href="#rotisserie">Rotisserie</a>
+          {sections.map(s => <a href={`#${s.id}`}>{s.title}</a>)}
+          <a href="#sides">Sides</a>
+        </nav>
+      </div>
+
+      <section class="menu-sec" id="rotisserie" aria-labelledby="rot-h">
+        <h2 id="rot-h" class="menu-sec__h">Rotisserie combos</h2>
+        <p class="menu-sec__note">{combos.note}</p>
+        <Combos />
+      </section>
+
+      <div class="sheet">
+        {sections.map(s => <MenuSection {...s} />)}
+        <section class="menu-sec" id="sides" aria-label="Sides"><Sides /></section>
+        <p class="sheet__foot">Prices and availability can change. Tell us about allergies when you order.</p>
+      </div>
+
+      <p class="center menu-page__cta">
+        <a class="btn btn--red" href={site.orderUrl} target="_blank" rel="noopener"><Icon name="bag" /> Order online for pickup</a>
+        {site.phone && <a class="btn btn--ink-outline" href={`tel:${site.phoneTel}`}><Icon name="phone" /> Call {site.phone}</a>}
+      </p>
+    </div>
+  </section>
+</Base>

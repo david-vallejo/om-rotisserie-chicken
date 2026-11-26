@@ -1,0 +1,23 @@
+---
+// One menu section: item name, dotted leader, price, description, optional add-on line.
+import Price from './Price.astro';
+interface Item { name: string; price: string; desc: string; extra?: string; }
+interface Props { id: string; title: string; items: Item[]; }
+const { id, title, items } = Astro.props;
+---
+<section class="menu-sec" id={id} aria-labelledby={`${id}-h`}>
+  <h2 id={`${id}-h`} class="menu-sec__h">{title}</h2>
+  <ul class="menu-list">
+    {items.map(it => (
+      <li class="menu-item">
+        <div class="menu-item__line">
+          <h3 class="menu-item__name">{it.name}</h3>
+          <span class="leader" aria-hidden="true"></span>
+          <Price value={it.price} />
+        </div>
+        {it.desc && <p class="menu-item__desc">{it.desc}</p>}
+        {it.extra && <p class="menu-item__extra">{it.extra}</p>}
+      </li>
+    ))}
+  </ul>
+</section>
